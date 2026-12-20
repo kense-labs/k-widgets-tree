@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `1f944699f8228717023ed825f8d841d7dcb11f06`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `93c6441bd6002133bfab3d7e92d1ee4fd61c1bd8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为树形选择器状态与节点激活引擎，支持展开折叠、禁用节点拦截与键盘选中，禁用态不发出提交事件。
 - [独立判据及枚举](model.k) 生成 30 个观察值，期望为真的有 11 个，为假的有 19 个。
 - 输入边界为节点数、目标索引、禁用位掩码与隐藏状态共 48 组树节点选择验证。
-- 契约文件 SHA-256 为 `5636c26fbaef17bcbddab57e806f2cef39200b6f456d97e251701801c5ffc175`。
+- 契约文件 SHA-256 为 `043aeab946be50dd90d4a87e8fa74455bfe9a33267b77f7244d019683422264f`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::bit_set(disabled_mask, node_id) {` 改为 `    if false {` 后，第 10 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if widgets_tree_core::bit_set(disabled_mask, node_id) {` 改为 `    if false {` 后，第 10 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
