@@ -1,7 +1,7 @@
 namespace widgets_tree;
 
 import std;
-import .internal.core;
+import .internal.widgets_tree_core;
 
 struct TreeState {
     node_count: i64 = 8,
@@ -28,10 +28,10 @@ fn select_node(tree: TreeState&, node_id: i64, disabled_mask: i64, visible_mask:
     if tree.node_count <= 0 || tree.node_count > 16 || node_id < 0 || node_id >= tree.node_count {
         return SelectResult { ok: false, rc: 1, selected: tree.selected, emitted: false };
     }
-    if core::bit_set(disabled_mask, node_id) {
+    if widgets_tree_core::bit_set(disabled_mask, node_id) {
         return SelectResult { ok: false, rc: 2, selected: tree.selected, emitted: false };
     }
-    if !core::bit_set(visible_mask, node_id) {
+    if !widgets_tree_core::bit_set(visible_mask, node_id) {
         return SelectResult { ok: false, rc: 3, selected: tree.selected, emitted: false };
     }
     let changed = tree.selected != node_id;

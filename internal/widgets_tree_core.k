@@ -1,4 +1,4 @@
-namespace core;
+namespace widgets_tree_core;
 
 fn bit_set(mask: i64, idx: i64) -> bool {
     var b: i64 = 1;
